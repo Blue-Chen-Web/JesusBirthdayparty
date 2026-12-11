@@ -53,7 +53,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* 氣球與星星漂浮動畫 */
+    /* 氣球、星星與憑證動態光澤動畫 */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-8px) rotate(3deg); }
@@ -69,6 +69,10 @@
     @keyframes checkDraw {
       0% { stroke-dashoffset: 60; }
       100% { stroke-dashoffset: 0; }
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(220%) skewX(-20deg); }
     }
 
     .animate-float {
@@ -87,6 +91,17 @@
       stroke-dasharray: 60;
       stroke-dashoffset: 60;
       animation: checkDraw 0.6s ease-out 0.25s forwards;
+    }
+    .voucher-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.14), transparent);
+      animation: shimmerSweep 3.2s ease-in-out infinite;
+      pointer-events: none;
     }
 
     /* 選項卡片按壓回饋 */
@@ -120,11 +135,18 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-festiveGoldLight selection:text-festiveRed">
 
-  <!-- 頂部進度條（黏性置頂） -->
+  <!-- 頂部進度條（黏性置頂，無任何設定按鈕） -->
   <div class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-amber-200/70 shadow-sm">
     <div class="max-w-xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2 min-w-0">
-        <span class="text-xl" aria-hidden="true">🎂</span>
+        <!-- 內嵌蛋糕 SVG 圖示 -->
+        <svg class="w-6 h-6 shrink-0 text-festiveRed" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3C12 3 13.8 4.8 13.8 6.2C13.8 7.2 13 8 12 8C11 8 10.2 7.2 10.2 6.2C10.2 4.8 12 3 12 3Z" fill="#F59E0B"/>
+          <rect x="11" y="8" width="2" height="3" rx="1" fill="#D9383A"/>
+          <path d="M5 13C5 11.8954 5.89543 11 7 11H17C18.1046 11 19 11.8954 19 13V15H5V13Z" fill="#FDE68A"/>
+          <path d="M4 15H20V19C20 20.1046 19.1046 21 18 21H6C4.89543 21 4 20.1046 4 19V15Z" fill="#D9383A"/>
+          <path d="M4 15C5.3 16.2 6.7 16.2 8 15C9.3 16.2 10.7 16.2 12 15C13.3 16.2 14.7 16.2 16 15C17.3 16.2 18.7 16.2 20 15" stroke="#FFFDF7" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
         <span class="font-bold text-sm sm:text-base text-cocoa truncate">2026 耶穌生日派對回饋單</span>
       </div>
 
@@ -161,12 +183,22 @@
 
     <!-- 頁首橫幅卡片 -->
     <header class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-festiveRed via-[#C92A2C] to-festiveRedDark text-white p-6 sm:p-7 shadow-soft mb-6 border-2 border-amber-300/50">
-      <!-- 裝飾氣球、星星與光暈 -->
+      <!-- 裝飾光暈與內嵌 SVG 星星/禮物 -->
       <div class="absolute -top-6 -right-6 w-28 h-28 bg-festiveGold/25 rounded-full blur-xl pointer-events-none"></div>
       <div class="absolute -bottom-8 -left-8 w-32 h-32 bg-forestGreen/30 rounded-full blur-xl pointer-events-none"></div>
-      <div class="absolute top-3 right-4 text-2xl sm:text-3xl animate-float select-none pointer-events-none" aria-hidden="true">🎈</div>
-      <div class="absolute bottom-3 right-5 text-xl sm:text-2xl animate-twinkle select-none pointer-events-none" aria-hidden="true">✨</div>
-      <div class="absolute top-4 left-4 text-lg animate-float-delay select-none pointer-events-none opacity-80" aria-hidden="true">⭐</div>
+
+      <!-- 裝飾星星 SVG -->
+      <svg class="absolute top-3.5 right-4 w-8 h-8 text-amber-300/90 animate-float pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2L14.8 8.5L21.8 9.2L16.5 13.9L18.1 20.8L12 17.2L5.9 20.8L7.5 13.9L2.2 9.2L9.2 8.5L12 2Z"/>
+      </svg>
+      <!-- 裝飾小星星 SVG -->
+      <svg class="absolute top-4 left-4 w-5 h-5 text-amber-200/80 animate-float-delay pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2L14.8 8.5L21.8 9.2L16.5 13.9L18.1 20.8L12 17.2L5.9 20.8L7.5 13.9L2.2 9.2L9.2 8.5L12 2Z"/>
+      </svg>
+      <!-- 裝飾閃亮光芒 SVG -->
+      <svg class="absolute bottom-3 right-5 w-6 h-6 text-amber-200 animate-twinkle pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 1L14.2 9.8L23 12L14.2 14.2L12 23L9.8 14.2L1 12L9.8 9.8L12 1Z"/>
+      </svg>
 
       <div class="relative z-10 text-center">
         <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm border border-white/25 px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold tracking-wide text-amber-200 mb-3">
@@ -175,7 +207,7 @@
         </div>
 
         <div class="flex justify-center items-center gap-2 mb-2">
-          <span class="text-3xl sm:text-4xl drop-shadow">🎂</span>
+          <span class="text-3xl sm:text-4xl drop-shadow" aria-hidden="true">🎂</span>
           <h1 class="text-2xl sm:text-3xl font-black tracking-tight drop-shadow-sm">
             2026 耶穌生日派對
           </h1>
@@ -276,7 +308,6 @@
 
         <div class="star-scale-group" data-name="q3_venue">
           <div class="grid grid-cols-5 gap-2 sm:gap-3">
-            <!-- 1~5 分按鈕由 JS 或靜態渲染 -->
             <button type="button" data-val="1" class="scale-btn option-card flex flex-col items-center justify-center py-3 px-1 rounded-2xl border-2 border-amber-200 bg-cream/70 hover:border-festiveGold">
               <span class="text-xl sm:text-2xl mb-0.5 star-icon">☆</span>
               <span class="font-display font-bold text-base sm:text-lg text-cocoa">1</span>
@@ -447,7 +478,7 @@
         </p>
       </section>
 
-      <!-- ==================== 第 7 題 ==================== -->
+      <!-- ==================== 第 7 題（複選 + 其他） ==================== -->
       <section class="question-card bg-warmCard rounded-3xl p-5 sm:p-6 shadow-card border-2 border-amber-100 transition-colors" data-q="7">
         <div class="flex items-start gap-3 mb-4">
           <span class="shrink-0 w-7 h-7 rounded-full bg-festiveGold text-cocoa font-display font-bold text-sm flex items-center justify-center shadow-sm">7</span>
@@ -455,49 +486,40 @@
             <h2 class="text-base sm:text-lg font-bold text-cocoa leading-snug">
               透過今天的活動，您和孩子對「聖誕節是耶穌的生日」這份祝福有什麼感受？ <span class="text-festiveRed font-black">*</span>
             </h2>
+            <p class="text-xs text-cocoaMuted mt-0.5">可複選多個感受或填寫其他想法</p>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 gap-2.5" role="radiogroup" aria-label="對耶穌生日祝福的感受">
+        <div class="grid grid-cols-1 gap-2.5" role="group" aria-label="對耶穌生日祝福的感受">
           <label class="option-card cursor-pointer flex items-center gap-3.5 p-3.5 rounded-2xl border-2 border-amber-200/80 bg-cream/60 hover:border-festiveGold">
-            <input type="radio" name="q7_feeling" value="很溫馨，孩子也聽得懂故事" class="sr-only-input" />
-            <span class="radio-dot w-6 h-6 rounded-full border-2 border-amber-400 flex items-center justify-center shrink-0 bg-white transition">
-              <span class="w-3 h-3 rounded-full bg-festiveRed scale-0 transition-transform"></span>
-            </span>
+            <input type="checkbox" name="q7_feeling" value="很溫馨，孩子也聽得懂故事" class="sr-only-input" />
+            <span class="check-box w-6 h-6 rounded-lg border-2 border-amber-400 flex items-center justify-center shrink-0 bg-white transition text-white font-bold text-sm">✓</span>
             <span class="font-bold text-cocoa text-sm sm:text-base leading-snug">很溫馨，孩子也聽得懂故事</span>
           </label>
 
           <label class="option-card cursor-pointer flex items-center gap-3.5 p-3.5 rounded-2xl border-2 border-amber-200/80 bg-cream/60 hover:border-festiveGold">
-            <input type="radio" name="q7_feeling" value="覺得很新鮮感，平常很少過聖誕節" class="sr-only-input" />
-            <span class="radio-dot w-6 h-6 rounded-full border-2 border-amber-400 flex items-center justify-center shrink-0 bg-white transition">
-              <span class="w-3 h-3 rounded-full bg-festiveRed scale-0 transition-transform"></span>
-            </span>
+            <input type="checkbox" name="q7_feeling" value="覺得很新鮮感，平常很少過聖誕節" class="sr-only-input" />
+            <span class="check-box w-6 h-6 rounded-lg border-2 border-amber-400 flex items-center justify-center shrink-0 bg-white transition text-white font-bold text-sm">✓</span>
             <span class="font-bold text-cocoa text-sm sm:text-base leading-snug">覺得很新鮮感，平常很少過聖誕節</span>
           </label>
 
           <label class="option-card cursor-pointer flex items-center gap-3.5 p-3.5 rounded-2xl border-2 border-amber-200/80 bg-cream/60 hover:border-festiveGold">
-            <input type="radio" name="q7_feeling" value="單純帶孩子來玩，沒什麼特別" class="sr-only-input" />
-            <span class="radio-dot w-6 h-6 rounded-full border-2 border-amber-400 flex items-center justify-center shrink-0 bg-white transition">
-              <span class="w-3 h-3 rounded-full bg-festiveRed scale-0 transition-transform"></span>
-            </span>
+            <input type="checkbox" name="q7_feeling" value="單純帶孩子來玩，沒什麼特別" class="sr-only-input" />
+            <span class="check-box w-6 h-6 rounded-lg border-2 border-amber-400 flex items-center justify-center shrink-0 bg-white transition text-white font-bold text-sm">✓</span>
             <span class="font-bold text-cocoa text-sm sm:text-base leading-snug">單純帶孩子來玩，沒什麼特別</span>
           </label>
 
           <label class="option-card cursor-pointer flex items-center gap-3.5 p-3.5 rounded-2xl border-2 border-amber-200/80 bg-cream/60 hover:border-festiveGold">
-            <input type="radio" name="q7_feeling" value="很有趣，覺得每一年參加這樣的活動很有意義" class="sr-only-input" />
-            <span class="radio-dot w-6 h-6 rounded-full border-2 border-amber-400 flex items-center justify-center shrink-0 bg-white transition">
-              <span class="w-3 h-3 rounded-full bg-festiveRed scale-0 transition-transform"></span>
-            </span>
+            <input type="checkbox" name="q7_feeling" value="很有趣，覺得每一年參加這樣的活動很有意義" class="sr-only-input" />
+            <span class="check-box w-6 h-6 rounded-lg border-2 border-amber-400 flex items-center justify-center shrink-0 bg-white transition text-white font-bold text-sm">✓</span>
             <span class="font-bold text-cocoa text-sm sm:text-base leading-snug">很有趣，覺得每一年參加這樣的活動很有意義</span>
           </label>
 
           <!-- 其他選項 + 展開輸入框 -->
           <div class="rounded-2xl border-2 border-amber-200/80 bg-cream/60 transition" id="q7OtherWrapper">
             <label class="option-card cursor-pointer flex items-center gap-3.5 p-3.5">
-              <input type="radio" name="q7_feeling" value="__other_option__" id="q7OtherRadio" class="sr-only-input" />
-              <span class="radio-dot w-6 h-6 rounded-full border-2 border-amber-400 flex items-center justify-center shrink-0 bg-white transition">
-                <span class="w-3 h-3 rounded-full bg-festiveRed scale-0 transition-transform"></span>
-              </span>
+              <input type="checkbox" name="q7_feeling" value="__other_option__" id="q7OtherCheckbox" class="sr-only-input" />
+              <span class="check-box w-6 h-6 rounded-lg border-2 border-amber-400 flex items-center justify-center shrink-0 bg-white transition text-white font-bold text-sm">✓</span>
               <span class="font-bold text-cocoa text-sm sm:text-base">其他：</span>
             </label>
             <div id="q7OtherInputBox" class="hidden px-3.5 pb-3.5 pt-0.5">
@@ -506,13 +528,13 @@
                 id="q7_other_text"
                 name="q7_other_text"
                 placeholder="請分享您和孩子的感受..."
-                class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-amber-300 focus:border-festiveRed focus:outline-none text-sm font-medium text-cocoa"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-amber-300 focus:border-forestGreen focus:outline-none text-sm font-medium text-cocoa"
               />
             </div>
           </div>
         </div>
         <p class="error-msg hidden text-xs font-bold text-festiveRed mt-2.5 flex items-center gap-1">
-          <span>⚠️</span><span>請選擇一項感受（若選「其他」請填寫內容）！</span>
+          <span>⚠️</span><span>請至少勾選一項感受（若勾選「其他」請填寫內容）！</span>
         </p>
       </section>
 
@@ -537,17 +559,10 @@
           </label>
 
           <label class="option-card cursor-pointer flex items-center gap-3 p-3.5 rounded-2xl border-2 border-amber-200/80 bg-cream/60 hover:border-festiveGold">
-            <input type="checkbox" name="q8_channel" value="臉書" class="sr-only-input" />
+            <input type="checkbox" name="q8_channel" value="臉書網站" class="sr-only-input" />
             <span class="check-box w-6 h-6 rounded-lg border-2 border-amber-400 flex items-center justify-center shrink-0 bg-white transition text-white font-bold text-sm">✓</span>
             <span class="text-xl" aria-hidden="true">📘</span>
-            <span class="font-bold text-cocoa text-base">臉書</span>
-          </label>
-
-          <label class="option-card cursor-pointer flex items-center gap-3 p-3.5 rounded-2xl border-2 border-amber-200/80 bg-cream/60 hover:border-festiveGold">
-            <input type="checkbox" name="q8_channel" value="網站" class="sr-only-input" />
-            <span class="check-box w-6 h-6 rounded-lg border-2 border-amber-400 flex items-center justify-center shrink-0 bg-white transition text-white font-bold text-sm">✓</span>
-            <span class="text-xl" aria-hidden="true">🌐</span>
-            <span class="font-bold text-cocoa text-base">網站</span>
+            <span class="font-bold text-cocoa text-base">臉書網站</span>
           </label>
 
           <label class="option-card cursor-pointer flex items-center gap-3 p-3.5 rounded-2xl border-2 border-amber-200/80 bg-cream/60 hover:border-festiveGold">
@@ -557,7 +572,7 @@
             <span class="font-bold text-cocoa text-base">室外布條</span>
           </label>
 
-          <label class="option-card cursor-pointer flex items-center gap-3 p-3.5 rounded-2xl border-2 border-amber-200/80 bg-cream/60 hover:border-festiveGold sm:col-span-2">
+          <label class="option-card cursor-pointer flex items-center gap-3 p-3.5 rounded-2xl border-2 border-amber-200/80 bg-cream/60 hover:border-festiveGold">
             <input type="checkbox" name="q8_channel" value="他人推薦" class="sr-only-input" />
             <span class="check-box w-6 h-6 rounded-lg border-2 border-amber-400 flex items-center justify-center shrink-0 bg-white transition text-white font-bold text-sm">✓</span>
             <span class="text-xl" aria-hidden="true">💌</span>
@@ -653,7 +668,7 @@
           id="submitBtn"
           class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-festiveRed to-festiveRedDark hover:from-[#E03E40] hover:to-festiveRed active:translate-y-1 text-white font-black text-lg sm:text-xl shadow-btn transition-all flex items-center justify-center gap-2.5 cursor-pointer"
         >
-          <span class="text-2xl">🎁</span>
+          <span class="text-2xl" aria-hidden="true">🎁</span>
           <span>送出回饋並領取小禮物</span>
         </button>
 
@@ -672,9 +687,9 @@
       </div>
     </form>
 
-    <!-- ==================== 送出成功：服務台兌換小禮物憑證畫面 ==================== -->
+    <!-- ==================== 送出成功：服務台兌換小禮物動態憑證畫面 ==================== -->
     <section id="voucherSection" class="hidden animate-pop">
-      <div class="relative overflow-hidden rounded-3xl bg-white border-4 border-festiveGold shadow-2xl p-6 sm:p-8 text-center">
+      <div class="voucher-shimmer relative overflow-hidden rounded-3xl bg-white border-4 border-festiveGold shadow-2xl p-6 sm:p-8 text-center">
         <!-- 頂部彩帶裝飾 -->
         <div class="absolute top-0 inset-x-0 h-3 bg-gradient-to-r from-festiveRed via-festiveGold to-forestGreen"></div>
 
@@ -687,7 +702,7 @@
 
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-festiveGoldLight text-amber-900 text-xs font-black tracking-wider mb-3">
           <span class="inline-block w-2 h-2 rounded-full bg-forestGreen animate-ping"></span>
-          <span>已完成填寫｜可兌換小禮物</span>
+          <span>已完成填寫｜服務台現場驗證憑證</span>
         </div>
 
         <h2 class="text-xl sm:text-2xl font-black text-cocoa leading-relaxed mb-4">
@@ -707,8 +722,12 @@
             <span id="voucherName" class="text-base sm:text-lg font-black text-cocoa">—</span>
           </div>
           <div class="flex justify-between items-center border-b border-amber-200/60 pb-2.5">
-            <span class="text-xs sm:text-sm font-bold text-cocoaMuted">完成時間</span>
-            <span id="voucherTime" class="text-sm sm:text-base font-display font-bold text-forestGreen">—</span>
+            <span class="text-xs sm:text-sm font-bold text-cocoaMuted">送出時間</span>
+            <span id="voucherTime" class="text-sm sm:text-base font-display font-bold text-cocoa">—</span>
+          </div>
+          <div class="flex justify-between items-center border-b border-amber-200/60 pb-2.5">
+            <span class="text-xs sm:text-sm font-bold text-cocoaMuted">目前現場時間（防截圖）</span>
+            <span id="voucherLiveClock" class="text-sm sm:text-base font-display font-bold text-forestGreen">—</span>
           </div>
           <div class="flex justify-between items-center">
             <span class="text-xs sm:text-sm font-bold text-cocoaMuted">兌換狀態</span>
@@ -744,32 +763,29 @@
   <script>
     /**
      * =====================================================================
-     * Google 表單自動寫入設定區（上傳至 GitHub 前，請填入各題對應的 entry 編號）
-     * 取得方式：Google 表單編輯頁右上角「⋮」→「取得預先填入的連結」→ 10 題都隨意填選後按「取得連結」
+     * 已完整綁定您的 Google 表單提交端點與全部 10 題 entry 欄位代碼
      * =====================================================================
      */
     const FORM_CONFIG = {
-      // 已自動轉換自您提供的表單網址：https://docs.google.com/forms/d/e/1FAIpQLSecgQ1mslBG218jAspq0ihixwUSKiCTtyqVOqp8bA3Bh2eu9w/viewform?usp=header
       formResponseUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSecgQ1mslBG218jAspq0ihixwUSKiCTtyqVOqp8bA3Bh2eu9w/formResponse',
       entries: {
-        q1_name: 'entry.REPLACE_Q1',       // 第 1 題：填寫者姓名
-        q2_times: 'entry.REPLACE_Q2',      // 第 2 題：您是第幾次帶孩子參加耶穌生日派對活動？
-        q3_venue: 'entry.REPLACE_Q3',      // 第 3 題：活動場地安排 (1~5)
-        q4_content: 'entry.REPLACE_Q4',    // 第 4 題：活動內容 (1~5)
-        q5_revisit: 'entry.REPLACE_Q5',    // 第 5 題：我是否會再讓孩子參加這樣的活動？ (1~5)
-        q6_favorite: 'entry.REPLACE_Q6',   // 第 6 題：我認為哪一項活動最讓自己覺得很有趣且新鮮的地方（複選）
-        q7_feeling: 'entry.REPLACE_Q7',    // 第 7 題：透過今天的活動，您和孩子對「聖誕節是耶穌的生日」這份祝福有什麼感受？
-        q8_channel: 'entry.REPLACE_Q8',    // 第 8 題：請問您是透過哪個管道得知這次「耶穌生日派對」的？（複選）
-        q9_interest: 'entry.REPLACE_Q9',   // 第 9 題：如果教會未來舉辦免費或公益性質的親子活動，您對哪一類最有興趣？（複選）
-        q10_feedback: 'entry.REPLACE_Q10'  // 第 10 題：對於活動的意見與回饋（您的回饋是我們最大的動力）
+        q1_name: 'entry.1675296594',      // 第 1 題：填寫者姓名
+        q2_times: 'entry.72356382',       // 第 2 題：您是第幾次帶孩子參加耶穌生日派對活動？
+        q3_venue: 'entry.1781964763',     // 第 3 題：活動場地安排 (1~5)
+        q4_content: 'entry.1713903006',   // 第 4 題：活動內容 (1~5)
+        q5_revisit: 'entry.888829380',    // 第 5 題：我是否會再讓孩子參加這樣的活動？ (1~5)
+        q6_favorite: 'entry.86663520',    // 第 6 題：我認為哪一項活動最讓自己覺得很有趣且新鮮的地方（複選）
+        q7_feeling: 'entry.67679045',     // 第 7 題：透過今天的活動，您和孩子對「聖誕節是耶穌的生日」這份祝福有什麼感受？（複選＋其他）
+        q8_channel: 'entry.1247534825',   // 第 8 題：請問您是透過哪個管道得知這次「耶穌生日派對」的？（複選）
+        q9_interest: 'entry.757180165',   // 第 9 題：如果教會未來舉辦免費或公益性質的親子活動，您對哪一類最有興趣？（複選）
+        q10_feedback: 'entry.399680140'   // 第 10 題：對於活動的意見與回饋（您的回饋是我們最大的動力）
       }
     };
 
-    // 檢查是否已將 REPLACE_Q1 替換為真實的 entry 編號
-    function hasValidEntryIds() {
-      return Object.values(FORM_CONFIG.entries).every(
-        (val) => typeof val === 'string' && val.startsWith('entry.') && !val.includes('REPLACE_')
-      );
+    // 格式化日期時間字串 (YYYY/MM/DD HH:mm:ss)
+    function formatDateTime(date) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${date.getFullYear()}/${pad(date.getMonth() + 1)}/${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
     }
 
     // 顯示自訂 Toast 提示（取代 alert）
@@ -809,13 +825,14 @@
       const form = document.getElementById('feedbackForm');
       const voucherSection = document.getElementById('voucherSection');
       const TOTAL_QUESTIONS = 10;
+      let liveClockInterval = null;
 
-      // 1. 單選按鈕卡片視覺同步
+      // 1. 單選按鈕卡片視覺同步（第 2 題）
       document.querySelectorAll('input[type="radio"]').forEach((radio) => {
         radio.addEventListener('change', () => {
           const groupName = radio.name;
           document.querySelectorAll(`input[name="${groupName}"]`).forEach((r) => {
-            const card = r.closest('.option-card') || r.closest('#q7OtherWrapper');
+            const card = r.closest('.option-card');
             const dot = r.parentElement.querySelector('.radio-dot');
             const innerDot = dot ? dot.querySelector('span') : null;
 
@@ -832,11 +849,39 @@
             }
           });
 
+          clearCardError(radio.closest('.question-card'));
+          updateProgress();
+        });
+      });
+
+      // 2. 多選核取方塊卡片視覺同步（第 6、7、8、9 題）
+      document.querySelectorAll('input[type="checkbox"]').forEach((checkbox) => {
+        checkbox.addEventListener('change', () => {
+          // 第 9 題互斥貼心設計：勾選「暫時沒有需要」時自動取消其他項，反之亦然
+          if (checkbox.name === 'q9_interest' && checkbox.checked) {
+            if (checkbox.value === '暫時沒有需要') {
+              document.querySelectorAll('input[name="q9_interest"]').forEach((cb) => {
+                if (cb !== checkbox && cb.checked) {
+                  cb.checked = false;
+                  syncCheckboxVisual(cb);
+                }
+              });
+            } else {
+              const noneCb = document.querySelector('input[name="q9_interest"][value="暫時沒有需要"]');
+              if (noneCb && noneCb.checked) {
+                noneCb.checked = false;
+                syncCheckboxVisual(noneCb);
+              }
+            }
+          }
+
+          syncCheckboxVisual(checkbox);
+
           // 處理第 7 題「其他」文字輸入框展開與收合
-          if (groupName === 'q7_feeling') {
+          if (checkbox.id === 'q7OtherCheckbox') {
             const otherBox = document.getElementById('q7OtherInputBox');
             const otherInput = document.getElementById('q7_other_text');
-            if (radio.value === '__other_option__' && radio.checked) {
+            if (checkbox.checked) {
               otherBox.classList.remove('hidden');
               setTimeout(() => otherInput.focus(), 50);
             } else {
@@ -844,33 +889,30 @@
             }
           }
 
-          clearCardError(radio.closest('.question-card'));
-          updateProgress();
-        });
-      });
-
-      // 2. 多選核取方塊卡片視覺同步
-      document.querySelectorAll('input[type="checkbox"]').forEach((checkbox) => {
-        checkbox.addEventListener('change', () => {
-          const card = checkbox.closest('.option-card');
-          const box = card.querySelector('.check-box');
-          if (checkbox.checked) {
-            card.classList.add('border-forestGreen', 'bg-forestGreenLight/70', 'shadow-sm');
-            card.classList.remove('border-amber-200/80', 'bg-cream/60');
-            box.classList.add('bg-forestGreen', 'border-forestGreen');
-            box.classList.remove('bg-white', 'border-amber-400');
-          } else {
-            card.classList.remove('border-forestGreen', 'bg-forestGreenLight/70', 'shadow-sm');
-            card.classList.add('border-amber-200/80', 'bg-cream/60');
-            box.classList.remove('bg-forestGreen', 'border-forestGreen');
-            box.classList.add('bg-white', 'border-amber-400');
-          }
           clearCardError(checkbox.closest('.question-card'));
           updateProgress();
         });
       });
 
-      // 3. 1～5 星星量表互動
+      function syncCheckboxVisual(checkbox) {
+        const card = checkbox.closest('#q7OtherWrapper') || checkbox.closest('.option-card');
+        const box = checkbox.parentElement.querySelector('.check-box');
+        if (!card || !box) return;
+
+        if (checkbox.checked) {
+          card.classList.add('border-forestGreen', 'bg-forestGreenLight/70', 'shadow-sm');
+          card.classList.remove('border-amber-200/80', 'bg-cream/60');
+          box.classList.add('bg-forestGreen', 'border-forestGreen');
+          box.classList.remove('bg-white', 'border-amber-400');
+        } else {
+          card.classList.remove('border-forestGreen', 'bg-forestGreenLight/70', 'shadow-sm');
+          card.classList.add('border-amber-200/80', 'bg-cream/60');
+          box.classList.remove('bg-forestGreen', 'border-forestGreen');
+          box.classList.add('bg-white', 'border-amber-400');
+        }
+      }
+
+      // 3. 1～5 星星量表互動（第 3、4、5 題）
       document.querySelectorAll('.star-scale-group').forEach((group) => {
         const hiddenInput = group.querySelector('input[type="hidden"]');
         const buttons = group.querySelectorAll('.scale-btn');
@@ -883,11 +925,7 @@
             buttons.forEach((b) => {
               const v = parseInt(b.dataset.val, 10);
               const starIcon = b.querySelector('.star-icon');
-              if (v <= selectedVal) {
-                starIcon.textContent = '⭐';
-              } else {
-                starIcon.textContent = '☆';
-              }
+              starIcon.textContent = v <= selectedVal ? '⭐' : '☆';
 
               if (v === selectedVal) {
                 b.classList.add('border-festiveGold', 'bg-festiveGoldLight', 'ring-2', 'ring-festiveGold/50', 'scale-[1.03]');
@@ -918,7 +956,6 @@
         }
       });
 
-      // 清除單題錯誤狀態
       function clearCardError(card) {
         if (!card) return;
         card.classList.remove('border-festiveRed', 'ring-2', 'ring-festiveRed/25');
@@ -927,7 +964,6 @@
         if (err) err.classList.add('hidden');
       }
 
-      // 顯示單題錯誤狀態
       function showCardError(card) {
         if (!card) return;
         card.classList.remove('border-amber-100');
@@ -947,11 +983,11 @@
         if (document.querySelector('input[name="q5_revisit"]').value) completed++;
         if (document.querySelectorAll('input[name="q6_favorite"]:checked').length > 0) completed++;
 
-        const q7Checked = document.querySelector('input[name="q7_feeling"]:checked');
-        if (q7Checked) {
-          if (q7Checked.value === '__other_option__') {
-            if (document.getElementById('q7_other_text').value.trim()) completed++;
-          } else {
+        // 第 7 題複選 + 其他驗證
+        const q7CheckedList = Array.from(document.querySelectorAll('input[name="q7_feeling"]:checked'));
+        if (q7CheckedList.length > 0) {
+          const hasOther = q7CheckedList.some((cb) => cb.value === '__other_option__');
+          if (!hasOther || document.getElementById('q7_other_text').value.trim()) {
             completed++;
           }
         }
@@ -1019,11 +1055,12 @@
           if (!firstInvalidCard) firstInvalidCard = q6Card;
         }
 
-        // 驗證 Q7
-        const q7Checked = document.querySelector('input[name="q7_feeling"]:checked');
+        // 驗證 Q7（複選 + 其他）
+        const q7CheckedBoxes = Array.from(document.querySelectorAll('input[name="q7_feeling"]:checked'));
+        const q7HasOther = q7CheckedBoxes.some((cb) => cb.value === '__other_option__');
         const q7OtherText = document.getElementById('q7_other_text').value.trim();
         const q7Card = document.querySelector('[data-q="7"]');
-        if (!q7Checked || (q7Checked.value === '__other_option__' && !q7OtherText)) {
+        if (q7CheckedBoxes.length === 0 || (q7HasOther && !q7OtherText)) {
           showCardError(q7Card);
           if (!firstInvalidCard) firstInvalidCard = q7Card;
         }
@@ -1065,49 +1102,46 @@
         submitBtn.innerHTML = `<span class="animate-spin inline-block">⏳</span><span>正在傳送您的祝福與回饋...</span>`;
 
         try {
-          if (hasValidEntryIds()) {
-            const formData = new URLSearchParams();
-            const ent = FORM_CONFIG.entries;
+          const formData = new URLSearchParams();
+          const ent = FORM_CONFIG.entries;
 
-            formData.append(ent.q1_name, q1Val);
-            formData.append(ent.q2_times, q2Checked.value);
-            formData.append(ent.q3_venue, q3Val);
-            formData.append(ent.q4_content, q4Val);
-            formData.append(ent.q5_revisit, q5Val);
+          formData.append(ent.q1_name, q1Val);
+          formData.append(ent.q2_times, q2Checked.value);
+          formData.append(ent.q3_venue, q3Val);
+          formData.append(ent.q4_content, q4Val);
+          formData.append(ent.q5_revisit, q5Val);
 
-            // 第 6 題：複選項目
-            q6Values.forEach((val) => formData.append(ent.q6_favorite, val));
+          // 第 6 題：複選項目
+          q6Values.forEach((val) => formData.append(ent.q6_favorite, val));
 
-            // 第 7 題：單選 + 「其他」選項處理
-            if (q7Checked.value === '__other_option__') {
+          // 第 7 題：複選項目 + 「其他」選項處理
+          q7CheckedBoxes.forEach((cb) => {
+            if (cb.value === '__other_option__') {
               formData.append(ent.q7_feeling, '__other_option__');
               formData.append(`${ent.q7_feeling}.other_option_response`, q7OtherText);
             } else {
-              formData.append(ent.q7_feeling, q7Checked.value);
+              formData.append(ent.q7_feeling, cb.value);
             }
+          });
 
-            // 第 8 題：複選項目
-            q8Values.forEach((val) => formData.append(ent.q8_channel, val));
+          // 第 8 題：複選項目
+          q8Values.forEach((val) => formData.append(ent.q8_channel, val));
 
-            // 第 9 題：複選項目
-            q9Values.forEach((val) => formData.append(ent.q9_interest, val));
+          // 第 9 題：複選項目
+          q9Values.forEach((val) => formData.append(ent.q9_interest, val));
 
-            // 第 10 題：意見與回饋
-            formData.append(ent.q10_feedback, q10Val);
+          // 第 10 題：意見與回饋
+          formData.append(ent.q10_feedback, q10Val);
 
-            // 透過背景 no-cors POST 自動填入並送出 Google 表單
-            await fetch(FORM_CONFIG.formResponseUrl, {
-              method: 'POST',
-              mode: 'no-cors',
-              headers: {
-                'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
-              },
-              body: formData.toString()
-            });
-          } else {
-            console.warn('提醒：尚未在 FORM_CONFIG.entries 中替換真實的 entry.XXXXXXX 編號。');
-            await new Promise((resolve) => setTimeout(resolve, 450));
-          }
+          // 透過背景 no-cors POST 自動填入並送出 Google 表單
+          await fetch(FORM_CONFIG.formResponseUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+            },
+            body: formData.toString()
+          });
 
           showVoucherScreen(q1Val);
         } catch (err) {
@@ -1119,14 +1153,19 @@
         }
       });
 
-      // 顯示服務台小禮物兌換憑證畫面
+      // 顯示服務台小禮物兌換動態憑證畫面
       function showVoucherScreen(parentName) {
-        const now = new Date();
-        const pad = (n) => String(n).padStart(2, '0');
-        const timeStr = `${now.getFullYear()}/${pad(now.getMonth() + 1)}/${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-
+        const submitDate = new Date();
         document.getElementById('voucherName').textContent = parentName;
-        document.getElementById('voucherTime').textContent = timeStr;
+        document.getElementById('voucherTime').textContent = formatDateTime(submitDate);
+
+        // 啟動防截圖即時現場時鐘（每秒跳動）
+        const liveClockEl = document.getElementById('voucherLiveClock');
+        liveClockEl.textContent = formatDateTime(new Date());
+        clearInterval(liveClockInterval);
+        liveClockInterval = setInterval(() => {
+          liveClockEl.textContent = formatDateTime(new Date());
+        }, 1000);
 
         form.classList.add('hidden');
         voucherSection.classList.remove('hidden');
@@ -1135,6 +1174,7 @@
 
       // 再幫另一位家人填寫
       document.getElementById('fillAnotherBtn').addEventListener('click', () => {
+        clearInterval(liveClockInterval);
         form.reset();
         document.querySelectorAll('.option-card, #q7OtherWrapper').forEach((card) => {
           card.classList.remove(
